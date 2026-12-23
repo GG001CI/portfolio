@@ -3,7 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jean Yves Gnakri | Business & Technologie</title>
+    <title>Jean Yves Gnakri | Développeur junior & MIAGE</title>
+    <meta
+      name="description"
+      content="Portfolio de Jean Yves Gnakri, développeur junior MIAGE spécialisé en développement web, analyse des besoins et systèmes d'information."
+    />
+    <meta name="author" content="Gnakri Jean Yves" />
+    <meta name="theme-color" content="#155eef" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Jean Yves Gnakri | Développeur junior & MIAGE" />
+    <meta
+      property="og:description"
+      content="Découvrez mes projets, compétences et CV orientés développement web, data et systèmes d'information."
+    />
+    <meta property="og:image" content="assets/images/profil.jpeg" />
+    <link rel="canonical" href="https://gg001ci.github.io/Myportfolio/" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23101828%22/><text x=%2232%22 y=%2243%22 text-anchor=%22middle%22 font-size=%2232%22 font-family=%22Arial%22 font-weight=%22700%22 fill=%22white%22>GJY</text></svg>" />
     <link rel="stylesheet" href="CSS/style.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,6 +29,7 @@
   </head>
 
   <body>
+    <a class="skip-link" href="#main">Aller au contenu principal</a>
     <!-- ============ HEADER ============ -->
     <header>
       <nav>
@@ -22,13 +38,14 @@
           class="menu-toggle"
           aria-label="Ouvrir le menu"
           aria-expanded="false"
+          aria-controls="menu-principal"
         >
           <span></span>
           <span></span>
           <span></span>
         </button>
-        <ul class="nav-menu">
-          <li><a href="#accueil">Accueil</a></li>
+        <ul class="nav-menu" id="menu-principal">
+          <li><a href="#accueil" aria-current="page">Accueil</a></li>
           <li><a href="#a-propos">À propos</a></li>
           <li><a href="#projets">Projets</a></li>
           <li><a href="#competences">Compétences</a></li>
@@ -39,23 +56,26 @@
     </header>
 
     <!-- ============ ACCUEIL ============ -->
+    <main id="main">
     <section id="accueil">
       <div class="accueil-contenu">
         <div class="accueil-texte">
           <span class="badge-dispo">
             <span class="pastille-animee"></span>
-            Disponible pour un stage
+            Disponible pour stage & missions
           </span>
 
           <p class="accueil-salutation">Bonjour, je suis</p>
 
           <h1>Gnakri<br />Jean Yves</h1>
 
-          <p class="accueil-role">Business Analyste & Systèmes d'information</p>
+          <p class="accueil-role">
+            Développeur junior <span aria-hidden="true">•</span> Entrepreneur tech
+          </p>
 
           <p class="accueil-accroche">
-            Je fais le lien entre les besoins des entreprises et les solutions
-            numériques qui les font grandir.
+            J'analyse les besoins, je conçois des solutions digitales utiles et
+            je transforme les idées en projets concrets.
           </p>
 
           <div class="accueil-actions">
@@ -69,6 +89,9 @@
             <img
               src="assets/images/profil.jpeg"
               alt="Photo de Jean Yves Gnakri"
+              width="1024"
+              height="1024"
+              fetchpriority="high"
             />
           </div>
         </div>
@@ -87,31 +110,31 @@
       <h2>À propos</h2>
       <div class="a-propos-texte">
         <p>
-          Étudiant en fin de licence MIAGE, je me spécialise dans l'analyse des
-          besoins métier et la conception de systèmes d'information. J'ai déjà
-          réalisé des projets allant du site vitrine au système avec base de
-          données, en passant par la modélisation UML.
+          Étudiant en fin de licence MIAGE, je me situe à l'intersection du
+          développement, de l'analyse métier et de l'entrepreneuriat. J'aime
+          comprendre un problème, structurer une solution puis la construire
+          avec des outils modernes.
         </p>
         <p>
-          Je cherche aujourd'hui un stage ou une alternance où je pourrai mettre
-          en pratique l'analyse fonctionnelle et contribuer à des projets
-          concrets de transformation numérique.
+          Curieux et orienté résultats, je recherche un stage ou une alternance
+          pour contribuer à des produits utiles tout en développant une vraie
+          culture de la valeur utilisateur et du pilotage par les données.
         </p>
       </div>
 
       <!-- Mini-stats pour occuper l'espace et crédibiliser -->
       <div class="a-propos-stats">
         <div class="stat">
-          <span class="stat-nombre">3</span>
+          <span class="stat-nombre">4</span>
           <span class="stat-label">Projets réalisés</span>
         </div>
         <div class="stat">
-          <span class="stat-nombre">3</span>
-          <span class="stat-label">Années d'études MIAGE</span>
+          <span class="stat-nombre">1</span>
+          <span class="stat-label">Licence MIAGE</span>
         </div>
         <div class="stat">
-          <span class="stat-nombre">2</span>
-          <span class="stat-label">Formations en cours</span>
+          <span class="stat-nombre">4</span>
+          <span class="stat-label">Versions de CV</span>
         </div>
       </div>
     </section>
@@ -130,7 +153,7 @@
             <li>CSS</li>
             <li>Responsive</li>
           </ul>
-          <a href="#" class="btn">Voir le projet</a>
+          <span class="projet-statut">Projet académique documenté</span>
         </article>
 
         <article class="projet-carte">
@@ -146,7 +169,7 @@
             <li>PHP</li>
             <li>MySQL</li>
           </ul>
-          <a href="#" class="btn">Voir le projet</a>
+          <span class="projet-statut">Projet académique documenté</span>
         </article>
 
         <article class="projet-carte">
@@ -163,7 +186,30 @@
             <li>Cahier des charges</li>
             <li>Analyse des besoins</li>
           </ul>
-          <a href="#" class="btn">Voir le projet</a>
+          <span class="projet-statut">Projet en cours de documentation</span>
+        </article>
+        <article class="projet-carte projet-carte-principal">
+          <h3>PharmaLivre <span class="badge">Version 1</span></h3>
+          <p>
+            Application permettant de rechercher un médicament dans les pharmacies
+            proches à partir d'une ordonnance. J'ai participé à la conception de la
+            version web, puis à son adaptation vers une vision mobile.
+          </p>
+          <ul>
+            <li>HTML5</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>Java</li>
+            <li>PostgreSQL</li>
+          </ul>
+          <a
+            href="https://pharmalivre-1.onrender.com/"
+            class="btn"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Voir la démonstration
+          </a>
         </article>
       </div>
     </section>
@@ -215,15 +261,37 @@
       <div class="cv-intro">
         <h2>Mes CV</h2>
         <p>
-          Trois versions de mon CV, adaptées aux métiers que je vise. Choisis
+          Quatre versions de mon CV, adaptées aux métiers que je vise. Choisis
           celui qui correspond à ton besoin.
         </p>
       </div>
 
       <div class="cv-grille">
+        <!-- CV Développement Web -->
+        <article class="cv-carte cv-web">
+          <div class="cv-icone" aria-hidden="true">💻</div>
+          <h3>Développement Web</h3>
+          <p class="cv-description">
+            Création de sites accessibles, responsives et orientés utilisateur.
+          </p>
+          <ul class="cv-mots-cles">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>Git</li>
+          </ul>
+          <a
+            href="assets/cv/Jean_Yves_Gnakri_CV_DEV_WEB.pdf"
+            download
+            class="btn cv-btn"
+          >
+            Télécharger le CV
+          </a>
+        </article>
+
         <!-- CV Business Intelligence -->
         <article class="cv-carte cv-bi">
-          <div class="cv-icone">📊</div>
+          <div class="cv-icone" aria-hidden="true">📊</div>
           <h3>Business Intelligence</h3>
           <p class="cv-description">
             Analyse décisionnelle, reporting et pilotage de la performance.
@@ -245,7 +313,7 @@
 
         <!-- CV Data Analyse -->
         <article class="cv-carte cv-data">
-          <div class="cv-icone">📈</div>
+          <div class="cv-icone" aria-hidden="true">📈</div>
           <h3>Data Analyse</h3>
           <p class="cv-description">
             Analyse de données, visualisation et extraction d'insights.
@@ -263,7 +331,7 @@
 
         <!-- CV Systèmes d'Information -->
         <article class="cv-carte cv-si">
-          <div class="cv-icone">🗂️</div>
+          <div class="cv-icone" aria-hidden="true">🗂️</div>
           <h3>Systèmes d'Information</h3>
           <p class="cv-description">
             Analyse fonctionnelle, modélisation SI et transformation numérique.
@@ -297,13 +365,9 @@
     <section id="contact">
       <h2>Contact</h2>
       <p>
-        Et si nous construisions quelque chose d'extraordinaire ensemble ? Je
-        suis toujours ouvert à de nouvelles opportunités et collaborations.
-        N'hésitez pas à me contacter pour discuter de vos projets, poser des
-        questions ou simplement échanger des idées. Je suis impatient de vous
-        entendre ! Vous avez un projet, une opportunité de stage ou une
-        proposition professionnelle ? Remplissez le formulaire ci-dessous ou
-        utilisez les liens pour me contacter directement.
+        Vous avez un projet digital, une opportunité de stage ou une idée à
+        transformer en produit ? Parlons-en et construisons la prochaine étape
+        ensemble.
       </p>
       <div class="contact-contenu">
         <form
@@ -366,6 +430,7 @@
         </div>
       </div>
     </section>
+    </main>
 
     <!-- ============ FOOTER ============ -->
     <footer>

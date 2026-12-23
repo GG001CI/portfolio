@@ -1,18 +1,58 @@
 document.addEventListener('DOMContentLoaded', () => {
 
   // ==========================================
+  // 0. APPARITIONS AU SCROLL
+  // ==========================================
+  const elementsReveles = document.querySelectorAll(
+    'section h2, .a-propos-texte, .stat, .projet-carte, .competences-categorie, .cv-carte, .formulaire-contact, .contact-liens'
+  );
+
+  if ('IntersectionObserver' in window) {
+    elementsReveles.forEach((element) => element.classList.add('reveal-ready'));
+
+    const observateur = new IntersectionObserver((entrees) => {
+      entrees.forEach((entree) => {
+        if (entree.isIntersecting) {
+          entree.target.classList.add('visible');
+          observateur.unobserve(entree.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    elementsReveles.forEach((element) => observateur.observe(element));
+  }
+
+  // ==========================================
   // 1. MENU MOBILE
   // ==========================================
   const boutonMenu = document.querySelector('.menu-toggle');
   const menu = document.querySelector('.nav-menu');
 
   if (boutonMenu && menu) {
-    boutonMenu.addEventListener('click', () => {
-      menu.classList.toggle('open');
-      boutonMenu.classList.toggle('active');
+    const afficherMenu = (estOuvert) => {
+      menu.classList.toggle('open', estOuvert);
+      boutonMenu.classList.toggle('active', estOuvert);
+      boutonMenu.setAttribute('aria-expanded', String(estOuvert));
+      boutonMenu.setAttribute(
+        'aria-label',
+        estOuvert ? 'Fermer le menu' : 'Ouvrir le menu'
+      );
+    };
 
+    boutonMenu.addEventListener('click', () => {
       const estOuvert = boutonMenu.getAttribute('aria-expanded') === 'true';
-      boutonMenu.setAttribute('aria-expanded', !estOuvert);
+      afficherMenu(!estOuvert);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        afficherMenu(false);
+        boutonMenu.focus();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768) afficherMenu(false);
     });
   }
 
@@ -36,8 +76,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (positionScroll >= haut && positionScroll < bas) {
         lien.classList.add('active');
+        lien.setAttribute('aria-current', 'page');
       } else {
         lien.classList.remove('active');
+        lien.removeAttribute('aria-current');
       }
     });
   }
@@ -78,10 +120,36 @@ document.addEventListener('DOMContentLoaded', () => {
   const feedback = document.getElementById('feedback-formulaire');
 
   if (form && feedback) {
-    form.addEventListener('submit', () => {
-      // Pas de preventDefault : on laisse Formspree envoyer
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const boutonEnvoi = form.querySelector('button[type="submit"]');
       feedback.textContent = '⏳ Envoi en cours...';
       feedback.classList.add('visible');
+      boutonEnvoi.disabled = true;
+
+      try {
+        const reponse = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' }
+        });
+
+        if (!reponse.ok) throw new Error('Erreur d’envoi');
+
+        form.reset();
+        feedback.textContent = '✅ Message envoyé avec succès.';
+      } catch (error) {
+        feedback.textContent =
+          '❌ Impossible d’envoyer le message. Utilisez "Email direct".';
+      } finally {
+        boutonEnvoi.disabled = false;
+      }
     });
   }
 

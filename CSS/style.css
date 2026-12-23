@@ -49,6 +49,29 @@
   box-sizing: border-box;
 }
 
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: -80px;
+  z-index: 2000;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #101828;
+  color: #fff;
+  font-weight: 700;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid #155eef;
+  outline-offset: 3px;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -532,6 +555,21 @@ nav {
   transform: translateY(-6px);
   box-shadow: var(--ombre-carte-hover);
   border-color: var(--couleur-accent);
+}
+
+.projet-statut {
+  align-self: flex-start;
+  color: var(--couleur-texte-secondaire);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 6px 10px;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 999px;
+  background: var(--couleur-fond);
+}
+
+.projet-carte-principal {
+  border-top: 3px solid var(--couleur-vert);
 }
 
 .projet-carte h3 {
@@ -1129,5 +1167,425 @@ footer {
 
   .cv-grille {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================
+   16. IDENTITÉ VISUELLE JUNIOR & ENTREPRENEUR
+   ============================================ */
+:root {
+  --couleur-fond: #f4f7fb;
+  --couleur-texte: #101828;
+  --couleur-texte-secondaire: #667085;
+  --couleur-accent: #155eef;
+  --couleur-accent-hover: #104fc7;
+  --couleur-accent-clair: #eaf2ff;
+  --couleur-vert: #12b76a;
+  --ombre-carte: 0 10px 30px rgba(16, 24, 40, 0.06);
+  --ombre-carte-hover: 0 24px 48px rgba(21, 94, 239, 0.13);
+  --rayon: 18px;
+}
+
+body {
+  background:
+    radial-gradient(circle at 12% 20%, rgba(21, 94, 239, 0.035), transparent 24rem),
+    var(--couleur-fond);
+}
+
+header {
+  background: rgba(255, 255, 255, 0.86);
+  border-bottom-color: rgba(226, 232, 240, 0.8);
+  box-shadow: 0 8px 30px rgba(16, 24, 40, 0.025);
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--couleur-texte);
+  color: #fff;
+  letter-spacing: 0;
+  font-size: 0.9rem;
+  box-shadow: 0 8px 20px rgba(16, 24, 40, 0.15);
+}
+
+.nav-menu a {
+  border-radius: 999px;
+  font-size: 0.92rem;
+}
+
+#accueil {
+  background:
+    linear-gradient(90deg, rgba(244, 247, 251, 0.96) 0%, rgba(244, 247, 251, 0.78) 55%, rgba(244, 247, 251, 0.35) 100%),
+    radial-gradient(circle at 84% 38%, rgba(18, 183, 106, 0.16), transparent 22rem),
+    linear-gradient(135deg, #f7faff 0%, #edf3ff 100%);
+}
+
+#accueil::before {
+  width: 420px;
+  height: 420px;
+  right: -70px;
+  top: 110px;
+  background: radial-gradient(circle, rgba(21, 94, 239, 0.12), transparent 68%);
+}
+
+.accueil-contenu {
+  position: relative;
+  z-index: 1;
+  gap: 64px;
+}
+
+.badge-dispo {
+  background: #ecfdf3;
+  color: #067647;
+  border: 1px solid #abefc6;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+}
+
+.pastille-animee {
+  background: var(--couleur-vert);
+}
+
+#accueil h1 {
+  font-size: clamp(3.4rem, 6vw, 5.8rem);
+  letter-spacing: -0.055em;
+  background: linear-gradient(120deg, #101828 18%, #155eef 88%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.accueil-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #344054;
+  font-size: 1.08rem;
+  padding: 9px 14px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(208, 213, 221, 0.85);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.05);
+}
+
+.accueil-role span {
+  color: var(--couleur-vert);
+}
+
+.accueil-accroche {
+  color: #475467;
+  max-width: 560px;
+  font-size: 1.12rem;
+}
+
+.btn {
+  border-radius: 10px;
+  padding: 13px 22px;
+  box-shadow: 0 10px 24px rgba(21, 94, 239, 0.18);
+}
+
+.btn-outline {
+  box-shadow: none;
+  border-width: 1px;
+}
+
+.photo-cadre {
+  width: 350px;
+  height: 350px;
+  border-radius: 28px;
+  transform: rotate(2deg);
+}
+
+.photo-cadre img {
+  border-radius: 28px;
+  border: 8px solid #fff;
+  object-position: 50% 20%;
+  box-shadow: 0 32px 70px rgba(16, 24, 40, 0.18);
+}
+
+.photo-cadre::before {
+  inset: -14px;
+  border-radius: 34px;
+  background: linear-gradient(145deg, #155eef 0%, #12b76a 55%, #155eef 100%);
+}
+
+.photo-cadre::after {
+  inset: -7px;
+  border-radius: 31px;
+  background: #f7faff;
+}
+
+.scroll-indicator {
+  border-radius: 14px;
+  width: 26px;
+  height: 44px;
+}
+
+h2 {
+  letter-spacing: -0.03em;
+  color: var(--couleur-texte);
+}
+
+h2::after {
+  width: 42px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--couleur-accent), var(--couleur-vert));
+}
+
+#a-propos {
+  max-width: 1060px;
+  padding-top: 112px;
+  padding-bottom: 112px;
+}
+
+.a-propos-texte {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  padding: 28px;
+  background: #fff;
+  border: 1px solid #eaecf0;
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre-carte);
+}
+
+.a-propos-texte p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+.a-propos-stats {
+  border: 0;
+  padding-top: 32px;
+  gap: 16px;
+}
+
+.stat {
+  border: 1px solid #eaecf0;
+  padding: 24px 16px;
+}
+
+.stat-nombre {
+  background: linear-gradient(135deg, #155eef, #12b76a);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+#projets,
+#competences,
+.page-cv,
+#contact {
+  max-width: none;
+  padding-left: max(var(--espace-lg), calc((100% - 1200px) / 2));
+  padding-right: max(var(--espace-lg), calc((100% - 1200px) / 2));
+}
+
+#projets {
+  background: #fff;
+  border-top: 1px solid #eaecf0;
+  border-bottom: 1px solid #eaecf0;
+}
+
+.projet-carte {
+  border: 1px solid #eaecf0;
+  border-radius: var(--rayon);
+  overflow: hidden;
+  padding: 28px;
+  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.04);
+  position: relative;
+}
+
+.projet-carte::before {
+  content: "";
+  position: absolute;
+  left: 28px;
+  top: 0;
+  width: 48px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--couleur-accent), var(--couleur-vert));
+}
+
+.competences-categorie,
+.cv-carte,
+.contact-liens {
+  border: 1px solid #eaecf0;
+  border-radius: var(--rayon);
+  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.04);
+}
+
+.competences-categorie {
+  border-top: 3px solid #eaecf0;
+}
+
+.page-cv {
+  background: #f8fafc;
+  border-top: 1px solid #eaecf0;
+}
+
+.cv-intro h2 {
+  background: linear-gradient(120deg, #101828 20%, #155eef 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.cv-carte {
+  min-height: 360px;
+}
+
+.cv-carte::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 3px;
+}
+
+.cv-web::before {
+  background: linear-gradient(90deg, #155eef, #53b0fd);
+}
+.cv-web h3 {
+  color: #155eef;
+}
+.cv-web .cv-mots-cles li {
+  background: #eaf2ff;
+  color: #1849a9;
+}
+
+#contact {
+  background:
+    linear-gradient(135deg, rgba(21, 94, 239, 0.04), rgba(18, 183, 106, 0.03)),
+    #fff;
+  border-top: 1px solid #eaecf0;
+}
+
+.formulaire-contact {
+  background: #fff;
+  border: 1px solid #eaecf0;
+  border-radius: var(--rayon);
+  padding: 28px;
+  box-shadow: var(--ombre-carte);
+}
+
+form input,
+form textarea {
+  border-radius: 10px;
+  background: #fcfcfd;
+}
+
+.contact-liens {
+  background: #fff;
+  padding: 18px;
+}
+
+.contact-liens a {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 13px 14px;
+}
+
+footer {
+  background: #101828;
+  letter-spacing: 0.02em;
+}
+
+.reveal-ready {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal-ready.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .accueil-contenu {
+    grid-template-columns: 1fr 0.7fr;
+    gap: 32px;
+  }
+
+  .photo-cadre {
+    width: 270px;
+    height: 270px;
+  }
+
+  #accueil h1 {
+    font-size: 3.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  #accueil {
+    min-height: auto;
+  }
+
+  .accueil-contenu {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .accueil-texte {
+    order: 1;
+  }
+
+  .accueil-photo {
+    order: 2;
+  }
+
+  .accueil-accroche {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .accueil-actions {
+    flex-direction: row;
+  }
+
+  .accueil-actions .btn {
+    width: auto;
+  }
+
+  .photo-cadre {
+    width: 210px;
+    height: 210px;
+  }
+
+  #accueil h1 {
+    font-size: 2.55rem;
+  }
+
+  .a-propos-texte {
+    grid-template-columns: 1fr;
+  }
+
+  .a-propos-stats {
+    grid-template-columns: 1fr;
+  }
+
+  #projets,
+  #competences,
+  .page-cv,
+  #contact {
+    padding-left: var(--espace-md);
+    padding-right: var(--espace-md);
+  }
+
+  .cv-carte {
+    min-height: 0;
   }
 }
